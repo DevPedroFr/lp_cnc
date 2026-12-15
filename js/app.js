@@ -182,11 +182,13 @@ function linha(r) {
   ].join('');
   const det = [r.telefone, idade(r.nascimento)].filter(Boolean).join(' · ') || 'Sem telefone';
   return `<div class="pessoa-linha"><button class="pessoa" data-id="${esc(r.id)}">
-    <span class="avatar">${esc(iniciais(r.nome))}</span>
+    <span class="avatar">${avatarHtml(r)}</span>
     <span class="info"><div class="nome">${esc(r.nome)}</div><div class="det">${esc(det)}</div></span>
     <span class="selos">${selos}</span></button>
     <button class="lixo" data-excluir="${esc(r.id)}" title="Excluir ficha" aria-label="Excluir a ficha de ${esc(r.nome)}">${ICONE_LIXO}</button></div>`;
 }
+const fotoValida = f => /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(f || '');
+const avatarHtml = r => fotoValida(r.foto) ? `<img src="${r.foto}" alt="" loading="lazy">` : esc(iniciais(r.nome));
 const ordenados = () => [...registros].sort((a, b) => semAcento(a.nome).localeCompare(semAcento(b.nome)));
 function desenharLista() {
   const termo = $('#busca-lista').value;
@@ -242,6 +244,8 @@ function novaFicha() {
   $('#btn-excluir').style.display = 'none';
   $('#btn-whats').style.display = 'none';
   $('#carimbo').textContent = '';
+  form.foto.value = '';
+  mostrarFoto();
   atualizarQual();
 }
 function abrirFicha(id) {
@@ -252,6 +256,7 @@ function abrirFicha(id) {
     if (el.type === 'radio') el.checked = el.value === r[el.name];
     else el.value = r[el.name] ?? '';
   }
+  mostrarFoto();
   $('#ficha-titulo').innerHTML = 'Editar<br>Cadastro';
   $('#btn-excluir').style.display = '';
   const tel = digitos(r.telefone);
@@ -260,6 +265,49 @@ function abrirFicha(id) {
   atualizarQual();
   irPara('ficha');
 }
+/* ---------- foto de perfil ---------- */
+const ICONE_CAMERA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+function mostrarFoto() {
+  const f = form.foto.value;
+  $('#foto-previa').innerHTML = fotoValida(f) ? `<img src="${f}" alt="Foto de perfil">` : ICONE_CAMERA;
+  $('#btn-foto').textContent = f ? 'Trocar foto' : 'Adicionar foto';
+  $('#btn-foto-remover').style.display = f ? '' : 'none';
+}
+// Reduz a imagem para um quadrado pequeno: cabe numa célula da planilha (limite de 50 mil caracteres)
+function reduzirFoto(arquivo) {
+  return new Promise((ok, erro) => {
+    const url = URL.createObjectURL(arquivo);
+    const img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const lado = Math.min(img.naturalWidth, img.naturalHeight);
+      const sx = (img.naturalWidth - lado) / 2, sy = (img.naturalHeight - lado) / 2;
+      for (const [tam, q] of [[200, .8], [160, .7], [128, .6], [96, .5]]) {
+        const c = document.createElement('canvas');
+        c.width = c.height = tam;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, tam, tam);
+        ctx.drawImage(img, sx, sy, lado, lado, 0, 0, tam, tam);
+        const dados = c.toDataURL('image/jpeg', q);
+        if (dados.length < 40000) return ok(dados);
+      }
+      erro(new Error('imagem grande demais'));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); erro(new Error('arquivo não é uma imagem válida')); };
+    img.src = url;
+  });
+}
+$('#btn-foto').addEventListener('click', () => $('#f-foto-arquivo').click());
+$('#foto-previa').addEventListener('click', () => $('#f-foto-arquivo').click());
+$('#btn-foto-remover').addEventListener('click', () => { form.foto.value = ''; mostrarFoto(); });
+$('#f-foto-arquivo').addEventListener('change', async e => {
+  const arq = e.target.files[0]; e.target.value = '';
+  if (!arq) return;
+  if (!arq.type.startsWith('image/')) { aviso('Escolha um arquivo de imagem.', true); return; }
+  try { form.foto.value = await reduzirFoto(arq); mostrarFoto(); }
+  catch (err) { aviso('Não consegui usar essa imagem: ' + err.message, true); }
+});
+
 form.addEventListener('submit', async e => {
   e.preventDefault();
   const dados = Object.fromEntries(new FormData(form));
