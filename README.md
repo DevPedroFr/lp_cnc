@@ -6,7 +6,8 @@ Página para cadastrar e consultar os membros da CNC Church, pelo computador ou 
 - Ficha de novos membros
 - Busca por nome completo ou telefone
 - Lista de todos os cadastrados, com filtros (membros, não membros, batizados, querem servir)
-- Edição e exclusão de fichas, botão para chamar no WhatsApp
+- Edição de fichas e botão para chamar no WhatsApp
+- Exclusão de fichas pela lixeira ao lado de cada pessoa (ou pelo botão "Excluir ficha" dentro da ficha), com confirmação; apaga também da planilha
 - Números da igreja na página inicial: membros, cadastrados que ainda não são membros, batizados e quem quer servir
 - Download de todas as fichas em planilha (CSV)
 
@@ -32,6 +33,8 @@ Não tem nada para instalar nem compilar: são arquivos estáticos.
 Num repositório público, qualquer pessoa pode ver o código (inclusive a senha que está em `js/app.js`). As fichas não ficam no GitHub: ficam na planilha Google (passo 2) ou no próprio aparelho.
 
 ## 2. Ligar a planilha Google (o back)
+
+**Já feito nesta versão:** a planilha "CNC Church - Membros" e o script estão criados na conta do Gilberto, e o endereço já está em `js/config.js`. Os passos abaixo só servem para refazer tudo em outra conta.
 
 Sem este passo, cada aparelho guarda só as próprias fichas. Com ele, todos veem e editam as mesmas fichas, e a planilha serve de backup.
 

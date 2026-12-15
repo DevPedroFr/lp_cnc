@@ -173,6 +173,7 @@ function bate(r, termo) {
   if (semAcento(r.nome).includes(t)) return true;
   return d.length >= 3 && digitos(r.telefone).includes(d);
 }
+const ICONE_LIXO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
 function linha(r) {
   const selos = [
     ehMembro(r) ? '<span class="selo membro">Membro</span>' : '<span class="selo nao">Não membro</span>',
@@ -180,10 +181,11 @@ function linha(r) {
     querServir(r) ? '<span class="selo servir">Quer servir</span>' : ''
   ].join('');
   const det = [r.telefone, idade(r.nascimento)].filter(Boolean).join(' · ') || 'Sem telefone';
-  return `<button class="pessoa" data-id="${esc(r.id)}">
+  return `<div class="pessoa-linha"><button class="pessoa" data-id="${esc(r.id)}">
     <span class="avatar">${esc(iniciais(r.nome))}</span>
     <span class="info"><div class="nome">${esc(r.nome)}</div><div class="det">${esc(det)}</div></span>
-    <span class="selos">${selos}</span></button>`;
+    <span class="selos">${selos}</span></button>
+    <button class="lixo" data-excluir="${esc(r.id)}" title="Excluir ficha" aria-label="Excluir a ficha de ${esc(r.nome)}">${ICONE_LIXO}</button></div>`;
 }
 const ordenados = () => [...registros].sort((a, b) => semAcento(a.nome).localeCompare(semAcento(b.nome)));
 function desenharLista() {
@@ -216,6 +218,8 @@ $('#filtros').addEventListener('click', e => {
   filtro = b.dataset.f; marcarFiltro(); desenharLista();
 });
 document.addEventListener('click', e => {
+  const lixo = e.target.closest('[data-excluir]');
+  if (lixo) { pedirExclusao(lixo.dataset.excluir); return; }
   const p = e.target.closest('.pessoa'); if (!p) return;
   abrirFicha(p.dataset.id);
 });
@@ -276,17 +280,24 @@ form.addEventListener('submit', async e => {
   finally { carregando(btn, false); }
 });
 $('#btn-cancelar').addEventListener('click', () => { novaFicha(); irPara('inicio'); });
-$('#btn-excluir').addEventListener('click', () => {
-  $('#veu-texto').textContent = `A ficha de ${form.nome.value} será apagada e não poderá ser recuperada.`;
+let excluindo = null;
+function pedirExclusao(id) {
+  const r = registros.find(x => x.id === id); if (!r) return;
+  excluindo = id;
+  $('#veu-texto').textContent = `A ficha de ${r.nome} será apagada ${NUVEM ? 'da página e da planilha' : 'deste aparelho'} e não poderá ser recuperada.`;
   $('#veu').classList.add('ver');
-});
-$('#veu-nao').addEventListener('click', () => $('#veu').classList.remove('ver'));
+}
+$('#btn-excluir').addEventListener('click', () => pedirExclusao(form.id.value));
+$('#veu-nao').addEventListener('click', () => { excluindo = null; $('#veu').classList.remove('ver'); });
 $('#veu-sim').addEventListener('click', async () => {
   const btn = $('#veu-sim'); carregando(btn, true);
   try {
-    await excluir(form.id.value);
+    const naFicha = excluindo === form.id.value && $('#vista-ficha').classList.contains('ativa');
+    await excluir(excluindo);
+    excluindo = null;
     $('#veu').classList.remove('ver');
-    aviso('Ficha excluída.'); novaFicha(); atualizarTudo(); irPara('lista');
+    aviso('Ficha excluída.'); atualizarTudo();
+    if (naFicha) { novaFicha(); irPara('lista'); }
   } catch (err) { aviso('Não foi possível excluir: ' + err.message, true); }
   finally { carregando(btn, false); }
 });
