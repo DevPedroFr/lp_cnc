@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0E1F4D">
+<title>CNC Church | Cadastro de Membros</title>
+<link rel="icon" type="image/png" href="img/logo-cnc.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<div class="faixa topo"></div><div class="faixa base"></div>
+<div class="fundo">
+  <div class="arcos a1"></div><div class="arcos a2"></div>
+  <i class="ponto" style="left:8%;top:22%"></i><i class="ponto" style="left:34%;top:9%"></i>
+  <i class="ponto" style="left:92%;top:70%"></i><i class="ponto" style="left:56%;top:88%"></i>
+  <i class="ponto" style="left:20%;top:80%;width:6px;height:6px"></i>
+</div>
+
+<!-- ======================= LOGIN ======================= -->
+<section id="tela-login">
+  <form class="cartao login" id="form-login" autocomplete="off">
+    <img src="img/logo-cnc.png" alt="CNC Church">
+    <div class="espacado">Ficha de</div>
+    <div class="titulo">Membros</div>
+    <div class="campo">
+      <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div>
+      <div class="corpo"><label class="rotulo" for="login-usuario">Usuário</label>
+        <input type="text" id="login-usuario" autocapitalize="characters" autocomplete="username" required></div>
+    </div>
+    <div class="campo">
+      <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></div>
+      <div class="corpo"><label class="rotulo" for="login-senha">Senha</label>
+        <input type="password" id="login-senha" autocomplete="current-password" required></div>
+    </div>
+    <button class="pilula" type="submit" id="btn-entrar">Entrar</button>
+    <div class="erro" id="login-erro" role="alert"></div>
+  </form>
+</section>
+
+<!-- ======================= APLICAÇÃO ======================= -->
+<section id="tela-app">
+  <header class="barra">
+    <div class="dentro">
+      <img src="img/logo-cnc.png" alt="CNC Church">
+      <nav>
+        <button data-vista="inicio" class="ativo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Início</button>
+        <button data-vista="ficha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Nova ficha</button>
+        <button data-vista="lista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.8c2 .6 3.5 2.3 3.5 5.2"/></svg>Membros</button>
+      </nav>
+      <button class="sair" id="btn-sair" title="Sair" aria-label="Sair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h4v16h-4"/><path d="M10 8l-4 4 4 4M6 12h10"/></svg></button>
+    </div>
+  </header>
+
+  <main>
+    <img class="logo-celular" src="img/logo-cnc.png" alt="CNC Church">
+
+    <!-- ---------- INÍCIO ---------- -->
+    <div class="vista ativa" id="vista-inicio">
+      <div class="heroi">
+        <div>
+          <div class="espacado">Ficha de cadastro</div>
+          <h1 class="titulo"><small>Novos</small>Membros</h1>
+          <p>Que alegria ter você com a gente.<br><b>Você é parte da família CNC Church.</b></p>
+          <div class="acoes">
+            <button class="pilula" data-ir="ficha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Nova ficha</button>
+            <button class="pilula claro" data-ir="lista">Ver todos</button>
+          </div>
+        </div>
+        <div class="cartao busca">
+          <h3>Consultar cadastro</h3>
+          <div class="sub">Digite o nome completo ou o telefone.</div>
+          <label class="caixa-busca">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+            <input type="text" id="busca-rapida" placeholder="Ex.: Maria da Silva ou (11) 98888-7777" aria-label="Buscar por nome ou telefone">
+          </label>
+          <div class="resultados" id="resultados-rapidos"></div>
+        </div>
+      </div>
+
+      <div class="numeros" id="numeros"></div>
+
+      <div class="secao-tit">
+        <h2>Últimos <em>cadastros</em></h2>
+        <button class="pilula claro peq" data-ir="lista">Ver lista completa</button>
+      </div>
+      <div class="grade-lista" id="ultimos"></div>
+      <div class="modo" id="modo"></div>
+    </div>
+
+    <!-- ---------- FICHA ---------- -->
+    <div class="vista" id="vista-ficha">
+      <div class="ficha">
+        <aside class="ficha-lado">
+          <img src="img/logo-cnc.png" alt="CNC Church">
+          <div class="espacado">Ficha de</div>
+          <div class="titulo" id="ficha-titulo">Novos<br>Membros</div>
+          <p>Que alegria ter você com a gente.<br><b>Você é parte da família CNC Church.</b></p>
+        </aside>
+
+        <form class="cartao ficha-form" id="form-ficha" novalidate>
+          <input type="hidden" name="id">
+          <input type="hidden" name="criadoEm">
+
+          <div class="grupo">Dados pessoais</div>
+          <div class="campo">
+            <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div>
+            <div class="corpo"><label class="rotulo" for="f-nome">Nome completo</label>
+              <input type="text" id="f-nome" name="nome" autocomplete="off" required></div>
+          </div>
+          <div class="duas">
+            <div class="campo">
+              <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></div>
+              <div class="corpo"><label class="rotulo" for="f-nasc">Data de nascimento</label>
+                <input type="date" id="f-nasc" name="nascimento"></div>
+            </div>
+            <div class="campo">
+              <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 005 5L14 13l5 2v3a2 2 0 01-2 2A15 15 0 013 6a2 2 0 012-2"/></svg></div>
+              <div class="corpo"><label class="rotulo" for="f-tel">Telefone / WhatsApp</label>
+                <input type="tel" id="f-tel" name="telefone" inputmode="tel" placeholder="(__) _____-____"></div>
+            </div>
+          </div>
+          <div class="duas">
+            <div class="campo">
+              <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="13" r="5"/><circle cx="15" cy="13" r="5"/></svg></div>
+              <div class="corpo"><label class="rotulo" for="f-civil">Estado civil</label>
+                <select id="f-civil" name="estadoCivil">
+                  <option value="">Selecione</option>
+                  <option>Solteiro(a)</option><option>Casado(a)</option><option>União estável</option>
+                  <option>Divorciado(a)</option><option>Viúvo(a)</option>
+                </select></div>
+            </div>
+            <div class="campo">
+              <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v5M9.5 4.5h5"/><path d="M5 21V12l7-5 7 5v9"/><path d="M10 21v-4h4v4"/></svg></div>
+              <div class="corpo"><label class="rotulo" for="f-igreja">Igreja anterior</label>
+                <input type="text" id="f-igreja" name="igrejaAnterior" autocomplete="off"></div>
+            </div>
+          </div>
+
+          <div class="grupo">Caminhada</div>
+          <div class="campo">
+            <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 01-12 0c0-4.5 6-11 6-11z"/></svg></div>
+            <div class="corpo"><span class="rotulo">Já foi batizado nas águas?</span>
+              <div class="opcoes" role="radiogroup">
+                <label><input type="radio" name="batizado" value="Sim"><span>Sim</span></label>
+                <label><input type="radio" name="batizado" value="Não"><span>Não</span></label>
+              </div></div>
+          </div>
+          <div class="campo">
+            <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11V5.5a1.5 1.5 0 013 0V10M10 9.5V4a1.5 1.5 0 013 0v6M13 9.5V5a1.5 1.5 0 013 0v6M16 10a1.5 1.5 0 013 0v4a7 7 0 01-7 7h-1a6 6 0 01-5-3l-2.5-4.5a1.5 1.5 0 012.6-1.5L7 14"/></svg></div>
+            <div class="corpo"><span class="rotulo">Já serviu em algum ministério?</span>
+              <div class="opcoes">
+                <label><input type="radio" name="serviuMinisterio" value="Sim"><span>Sim</span></label>
+                <label><input type="radio" name="serviuMinisterio" value="Não"><span>Não</span></label>
+              </div>
+              <div class="qual" data-se="serviuMinisterio"><label class="rotulo" for="f-minant">Se sim, qual?</label>
+                <input type="text" id="f-minant" name="ministerioAnterior" placeholder="Ex.: Louvor, Infantil, Recepção"></div></div>
+          </div>
+          <div class="campo">
+            <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></div>
+            <div class="corpo"><span class="rotulo">Possui algum cargo eclesiástico?</span>
+              <div class="opcoes">
+                <label><input type="radio" name="cargo" value="Sim"><span>Sim</span></label>
+                <label><input type="radio" name="cargo" value="Não"><span>Não</span></label>
+              </div>
+              <div class="qual" data-se="cargo"><label class="rotulo" for="f-cargo">Se sim, qual?</label>
+                <input type="text" id="f-cargo" name="cargoQual" placeholder="Ex.: Diácono, Presbítero, Pastor"></div></div>
+          </div>
+          <div class="campo">
+            <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.5-7.5-10A4.3 4.3 0 0112 7.3 4.3 4.3 0 0119.5 10c0 5.5-7.5 10-7.5 10z"/></svg></div>
+            <div class="corpo"><span class="rotulo">Tem interesse em servir em algum ministério na CNC Church?</span>
+              <div class="opcoes">
+                <label><input type="radio" name="interesseServir" value="Sim"><span>Sim</span></label>
+                <label><input type="radio" name="interesseServir" value="Não"><span>Não</span></label>
+              </div>
+              <div class="qual" data-se="interesseServir"><label class="rotulo" for="f-int">Se sim, qual?</label>
+                <input type="text" id="f-int" name="interesseQual"></div></div>
+          </div>
+
+          <div class="grupo">Situação na igreja</div>
+          <div class="campo">
+            <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg></div>
+            <div class="corpo"><span class="rotulo">Já é membro da CNC Church?</span>
+              <div class="opcoes">
+                <label><input type="radio" name="situacao" value="Membro"><span>Sim, é membro</span></label>
+                <label><input type="radio" name="situacao" value="Cadastrado" checked><span>Ainda não</span></label>
+              </div></div>
+          </div>
+          <div class="campo">
+            <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5z"/><path d="M8.5 9h7M8.5 13h7M8.5 17h4"/></svg></div>
+            <div class="corpo"><label class="rotulo" for="f-obs">Observações</label>
+              <textarea id="f-obs" name="observacoes" rows="2" placeholder="Opcional"></textarea></div>
+          </div>
+
+          <div class="rodape-form">
+            <button type="submit" class="pilula" id="btn-salvar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Salvar ficha</button>
+            <button type="button" class="pilula claro" id="btn-cancelar">Cancelar</button>
+            <a class="pilula marinho peq" id="btn-whats" target="_blank" rel="noopener" style="display:none">WhatsApp</a>
+            <span class="esp"></span>
+            <button type="button" class="pilula perigo peq" id="btn-excluir" style="display:none">Excluir</button>
+          </div>
+          <div class="carimbo" id="carimbo"></div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ---------- LISTA ---------- -->
+    <div class="vista" id="vista-lista">
+      <div class="secao-tit" style="margin-top:34px">
+        <h2>Pessoas <em>cadastradas</em></h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="pilula claro peq" id="btn-exportar">Baixar planilha</button>
+          <button class="pilula peq" data-ir="ficha">+ Nova ficha</button>
+        </div>
+      </div>
+      <div class="lista-top">
+        <label class="caixa-busca">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <input type="text" id="busca-lista" placeholder="Buscar por nome ou telefone" aria-label="Buscar por nome ou telefone">
+        </label>
+        <div class="filtros" id="filtros">
+          <button data-f="todos" class="ativo">Todos</button>
+          <button data-f="membros">Membros</button>
+          <button data-f="nao">Não membros</button>
+          <button data-f="batizados">Batizados</button>
+          <button data-f="servir">Querem servir</button>
+        </div>
+      </div>
+      <p class="contagem" id="contagem"></p>
+      <div class="grade-lista" id="lista"></div>
+    </div>
+  </main>
+</section>
+
+<div class="veu" id="veu">
+  <div class="cartao">
+    <h3>Excluir ficha?</h3>
+    <p id="veu-texto"></p>
+    <div class="acoes">
+      <button class="pilula claro peq" id="veu-nao">Cancelar</button>
+      <button class="pilula peq" style="background:var(--vermelho);box-shadow:none" id="veu-sim">Sim, excluir</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
