@@ -46,8 +46,8 @@ const FRENTE = `
   <path d="M83 73 L92 71.5 M108 71.5 L117 73" stroke="${C.traco}" stroke-width="3.2" stroke-linecap="round"/>
   <ellipse cx="89" cy="83" rx="3.4" ry="4.8" fill="${C.traco}"/><ellipse cx="111" cy="83" rx="3.4" ry="4.8" fill="${C.traco}"/>
   <path d="M100 88 C102.5 91 101.5 94 98.5 94.5" stroke="${C.rosto}" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-  <circle cx="80" cy="95" r="4" fill="#F2A08C" opacity=".4"/><circle cx="120" cy="95" r="4" fill="#F2A08C" opacity=".4"/>
-  <path fill="${C.barba}" ${T} d="M80 97 C80 116 89 125 100 125 C111 125 120 116 120 97 C116 102 109 104 104.5 101 C101.5 99.5 98.5 99.5 95.5 101 C91 104 84 102 80 97Z"/>
+  <circle cx="82" cy="91" r="3.6" fill="#F2A08C" opacity=".45"/><circle cx="118" cy="91" r="3.6" fill="#F2A08C" opacity=".45"/>
+  <path fill="${C.barba}" ${T} d="M69 78 C68 108 82 127 100 127 C118 127 132 108 131 78 C128 86 126 94 121 100 C115 102.5 109 102.5 104.5 99.5 C101.5 98.5 98.5 98.5 95.5 99.5 C91 102.5 85 102.5 79 100 C74 94 72 86 69 78Z"/>
   <path fill="${C.boca}" stroke="${C.traco}" stroke-width="1.8" stroke-linejoin="round" d="M94 107.5 Q100 114 106 107.5 Q100 109.5 94 107.5Z"/>
 </g>`;
 
@@ -71,8 +71,8 @@ const LADO = `
   <path fill="${C.cabelo}" ${T} d="M76 88 C70 52 88 37 106 37 C124 37 138 50 136 66 C126 58 116 56 108 58 C104 66 98 70 92 70 C86 74 84 84 86 96 C81 95 77 92 76 88Z"/>
   <path d="M117 72 L126 73" stroke="${C.traco}" stroke-width="3.2" stroke-linecap="round"/>
   <ellipse cx="122" cy="83" rx="3.1" ry="4.8" fill="${C.traco}"/>
-  <circle cx="113" cy="96" r="4" fill="#F2A08C" opacity=".4"/>
-  <path fill="${C.barba}" ${T} d="M97 99 C97 116 106 125 117 125 C127 125 134 117 134 101 C131 104 127 104 124 102 C118 101 107 101 97 99Z"/>
+  <circle cx="115" cy="91" r="3.6" fill="#F2A08C" opacity=".45"/>
+  <path fill="${C.barba}" ${T} d="M86 80 C85 108 100 127 117 127 C128 127 135 118 135 100 C131 103 127 103 124 101 C118 100 110 100 104 98 C96 95 90 89 86 80Z"/>
   <path fill="${C.boca}" stroke="${C.traco}" stroke-width="1.8" stroke-linejoin="round" d="M124 108.5 Q129.5 113.5 134 108.5 Q129 110 124 108.5Z"/>
 </g>`;
 
