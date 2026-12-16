@@ -7,7 +7,7 @@ Página para cadastrar e consultar os membros da CNC Church, pelo computador ou 
 - Busca por nome completo ou telefone
 - Lista de todos os cadastrados, com filtros (membros, não membros, batizados, querem servir)
 - Edição de fichas e botão para chamar no WhatsApp
-- Foto de perfil opcional em cada ficha (tirada na hora ou escolhida do aparelho): aparece no círculo de cada pessoa. A imagem é recortada em quadrado e reduzida automaticamente para caber na planilha (coluna `foto`)
+- Foto de perfil em cada ficha: **desligada por enquanto** (`const FOTOS = false` em `js/app.js`). Para ligar, atualize o script da planilha (passo 2) e troque para `true`
 - Exclusão de fichas pela lixeira ao lado de cada pessoa (ou pelo botão "Excluir ficha" dentro da ficha), com confirmação; apaga também da planilha
 - Números da igreja na página inicial: membros, cadastrados que ainda não são membros, batizados e quem quer servir
 - Download de todas as fichas em planilha (CSV)

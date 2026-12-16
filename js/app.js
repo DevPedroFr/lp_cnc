@@ -3,6 +3,8 @@ const USUARIO = 'CNC';
 const SENHA = 'Jesus';
 const CHAVE_DADOS = 'cnc-membros-v1';
 const CHAVE_SESSAO = 'cnc-sessao';
+// Foto de perfil desligada por enquanto (falta atualizar o script da planilha). Para ligar: true
+const FOTOS = false;
 const CHAVE_VISTA = 'cnc-vista';   // tela aberta, para voltar a ela ao atualizar a página
 const NUVEM = !!ENDERECO_PLANILHA;
 
@@ -129,7 +131,7 @@ async function abrirApp(btn) {
   $('#modo').className = 'modo' + (NUVEM ? ' nuvem' : '');
   $('#modo').innerHTML = NUVEM ? '<i></i>Dados guardados na planilha da igreja' : '<i></i>Dados guardados somente neste aparelho';
   // Script da planilha antigo (sem a coluna "foto"): as fotos não ficam guardadas
-  if (NUVEM && registros.length && !('foto' in registros[0])) {
+  if (FOTOS && NUVEM && registros.length && !('foto' in registros[0])) {
     planilhaSemFoto = true;
     $('#modo').className = 'modo';
     $('#modo').innerHTML = '<i></i>A planilha ainda não guarda fotos: atualize o script da planilha (veja o README)';
@@ -291,6 +293,7 @@ function abrirFicha(id) {
   irPara('ficha');
 }
 /* ---------- foto de perfil ---------- */
+if (!FOTOS) $('.foto-campo').style.display = 'none';
 const ICONE_CAMERA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
 function mostrarFoto() {
   const f = form.foto.value;
