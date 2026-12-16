@@ -42,7 +42,8 @@ const FRENTE = `
   </g>
   <ellipse cx="68" cy="84" rx="6" ry="8" fill="${C.pele}" ${T}/><ellipse cx="132" cy="84" rx="6" ry="8" fill="${C.pele}" ${T}/>
   <ellipse cx="100" cy="80" rx="31" ry="36" fill="${C.pele}" ${T}/>
-  <path fill="${C.cabelo}" ${T} d="M68 84 C65 50 82 37 100 37 C118 37 135 50 132 84 C130 68 123 59 113 56 C109 62 101 64 96 60 C90 56 80 58 75 66 C71 72 69 78 68 84Z"/>
+  <path fill="${C.cabelo}" d="M68 84 C65 50 82 37 100 37 C118 37 135 50 132 84 C130 68 123 59 113 56 C109 62 101 64 96 60 C90 56 80 58 75 66 C71 72 69 78 68 84Z"/>
+  <path fill="none" ${T} d="M132 84 C130 68 123 59 113 56 C109 62 101 64 96 60 C90 56 80 58 75 66 C71 72 69 78 68 84"/>
   <path d="M83 73 L92 71.5 M108 71.5 L117 73" stroke="${C.traco}" stroke-width="3.2" stroke-linecap="round"/>
   <ellipse cx="89" cy="83" rx="3.4" ry="4.8" fill="${C.traco}"/><ellipse cx="111" cy="83" rx="3.4" ry="4.8" fill="${C.traco}"/>
   <path d="M100 88 C102.5 91 101.5 94 98.5 94.5" stroke="${C.rosto}" stroke-width="2.4" fill="none" stroke-linecap="round"/>
@@ -66,13 +67,15 @@ const LADO = `
     <path fill="${C.robe}" ${T} d="M90 140 C104 136 112 150 114 170 L119 197 L93 201 C91 180 88 160 90 140Z"/>
   </g>
   <ellipse cx="90" cy="86" rx="6" ry="8" fill="${C.pele}" ${T}/>
-  <ellipse cx="106" cy="80" rx="30" ry="36" fill="${C.pele}" ${T}/>
+  <ellipse cx="106" cy="80" rx="30" ry="36" fill="${C.pele}"/>
+  <path fill="none" ${T} d="M121 48.8 A30 36 0 0 1 132 98"/>
   <path fill="${C.pele}" ${T} d="M134 82 C141 84 142 91 135 93"/>
-  <path fill="${C.cabelo}" ${T} d="M76 88 C70 52 88 37 106 37 C124 37 138 50 136 66 C126 58 116 56 108 58 C104 66 98 70 92 70 C86 74 84 84 86 96 C81 95 77 92 76 88Z"/>
+  <path fill="${C.cabelo}" d="M76 88 C70 52 88 37 106 37 C124 37 138 50 136 66 C126 58 116 56 108 58 C104 66 98 70 92 70 C86 74 84 84 86 96 C81 95 77 92 76 88Z"/>
+  <path fill="none" ${T} d="M134 63.5 C126 58 116 56 108 58 C104 66 98 70 92 70 C86 74 84 84 86 96"/>
   <path d="M117 72 L126 73" stroke="${C.traco}" stroke-width="3.2" stroke-linecap="round"/>
   <ellipse cx="122" cy="83" rx="3.1" ry="4.8" fill="${C.traco}"/>
   <circle cx="115" cy="91" r="3.6" fill="#F2A08C" opacity=".45"/>
-  <path fill="${C.barba}" ${T} d="M84 76 C78 106 96 127 117 127 C128 127 135 118 135 100 C131 103 127 103 124 101 C118 100 110 100 104 98 C96 95 90 88 84 76Z"/>
+  <path fill="${C.barba}" ${T} d="M78 72 C68 106 92 128 117 127 C128 127 135 118 135 100 C131 103 127 103 124 101 C118 100 110 100 104 98 C96 95 88 86 78 72Z"/>
   <path fill="${C.boca}" stroke="${C.traco}" stroke-width="1.8" stroke-linejoin="round" d="M124 108.5 Q129.5 113.5 134 108.5 Q129 110 124 108.5Z"/>
 </g>`;
 
