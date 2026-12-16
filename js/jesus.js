@@ -72,7 +72,7 @@ const LADO = `
   <path d="M117 72 L126 73" stroke="${C.traco}" stroke-width="3.2" stroke-linecap="round"/>
   <ellipse cx="122" cy="83" rx="3.1" ry="4.8" fill="${C.traco}"/>
   <circle cx="115" cy="91" r="3.6" fill="#F2A08C" opacity=".45"/>
-  <path fill="${C.barba}" ${T} d="M86 80 C85 108 100 127 117 127 C128 127 135 118 135 100 C131 103 127 103 124 101 C118 100 110 100 104 98 C96 95 90 89 86 80Z"/>
+  <path fill="${C.barba}" ${T} d="M84 76 C78 106 96 127 117 127 C128 127 135 118 135 100 C131 103 127 103 124 101 C118 100 110 100 104 98 C96 95 90 88 84 76Z"/>
   <path fill="${C.boca}" stroke="${C.traco}" stroke-width="1.8" stroke-linejoin="round" d="M124 108.5 Q129.5 113.5 134 108.5 Q129 110 124 108.5Z"/>
 </g>`;
 
