@@ -7,10 +7,13 @@ Página para cadastrar e consultar os membros da CNC Church, pelo computador ou 
 - Busca por nome completo ou telefone
 - Lista de todos os cadastrados, com filtros (membros, não membros, batizados, querem servir)
 - Edição de fichas e botão para chamar no WhatsApp
-- Foto de perfil em cada ficha: **desligada por enquanto** (`const FOTOS = false` em `js/app.js`). Para ligar, atualize o script da planilha (passo 2) e troque para `true`
 - Exclusão de fichas pela lixeira ao lado de cada pessoa (ou pelo botão "Excluir ficha" dentro da ficha), com confirmação; apaga também da planilha
+- Bilhete de aniversário no canto da tela, no dia e 2 dias antes, com atalho para o WhatsApp (aparece sempre que a página é aberta)
+- Contorno azul e bolinho em quem faz aniversário hoje, amanhã ou daqui a 2 dias (nas listas, na busca e na ficha)
 - Números da igreja na página inicial: membros, cadastrados que ainda não são membros, batizados e quem quer servir
 - Download de todas as fichas em planilha (CSV)
+- Ao atualizar a página já logado, continua logado e volta para a mesma tela (ou a mesma ficha)
+- Um pequeno Jesus passa caminhando na tela de login, dá tchau e sai: quando ela abre e depois a cada 15 minutos (`js/jesus.js`)
 
 ## Estrutura
 
@@ -19,6 +22,7 @@ index.html                 página (front)
 css/estilo.css             visual
 js/config.js               endereço da planilha Google (a única coisa a configurar)
 js/app.js                  funcionamento da página
+js/jesus.js                animação do Jesus na tela de login
 img/logo-cnc.png           logo da CNC Church
 backend/planilha-google.gs back: script da planilha Google que guarda as fichas
 ```

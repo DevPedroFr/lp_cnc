@@ -3,8 +3,6 @@ const USUARIO = 'CNC';
 const SENHA = 'Jesus';
 const CHAVE_DADOS = 'cnc-membros-v1';
 const CHAVE_SESSAO = 'cnc-sessao';
-// Foto de perfil desligada por enquanto (falta atualizar o script da planilha). Para ligar: true
-const FOTOS = false;
 const CHAVE_VISTA = 'cnc-vista';   // tela aberta, para voltar a ela ao atualizar a página
 const NUVEM = !!ENDERECO_PLANILHA;
 
@@ -130,23 +128,17 @@ async function abrirApp(btn) {
   $('#tela-app').style.display = 'block';
   $('#modo').className = 'modo' + (NUVEM ? ' nuvem' : '');
   $('#modo').innerHTML = NUVEM ? '<i></i>Dados guardados na planilha da igreja' : '<i></i>Dados guardados somente neste aparelho';
-  // Script da planilha antigo (sem a coluna "foto"): as fotos não ficam guardadas
-  if (FOTOS && NUVEM && registros.length && !('foto' in registros[0])) {
-    planilhaSemFoto = true;
-    $('#modo').className = 'modo';
-    $('#modo').innerHTML = '<i></i>A planilha ainda não guarda fotos: atualize o script da planilha (veja o README)';
-  }
   atualizarTudo();
   const v = btn ? {} : lerVista();
   if (v.vista === 'ficha' && v.id && registros.some(r => r.id === v.id)) abrirFicha(v.id);
   else irPara(['inicio', 'ficha', 'lista'].includes(v.vista) ? v.vista : 'inicio', false);
 }
-let planilhaSemFoto = false;
 
 /* ---------- navegação ---------- */
 function irPara(vista, rolar = true) {
   $$('.vista').forEach(v => v.classList.toggle('ativa', v.id === 'vista-' + vista));
   $$('nav button').forEach(b => b.classList.toggle('ativo', b.dataset.vista === vista));
+  $('#avisos').hidden = vista === 'ficha'; // não cobre o formulário
   if (vista === 'ficha' && !$('#form-ficha').id.value) novaFicha();
   if (vista === 'lista') desenharLista();
   if (rolar) window.scrollTo({top: 0, behavior: 'smooth'});
@@ -200,6 +192,11 @@ function bate(r, termo) {
   if (semAcento(r.nome).includes(t)) return true;
   return d.length >= 3 && digitos(r.telefone).includes(d);
 }
+const ICONE_BOLO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-8h16v8M2.5 21h19M4 16.5c2.7 2 5.3-2 8 0s5.3-2 8 0M12 13V8.5M12 3.5v1.5"/></svg>';
+// Marca quem faz aniversário hoje, amanhã ou daqui a 2 dias
+function textoAniversario(r) {
+  return ['Aniversário hoje', 'Aniversário amanhã', 'Aniversário daqui a 2 dias'][diasParaAniversario(r.nascimento)] || '';
+}
 const ICONE_LIXO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
 function linha(r) {
   const selos = [
@@ -208,14 +205,13 @@ function linha(r) {
     querServir(r) ? '<span class="selo servir">Quer servir</span>' : ''
   ].join('');
   const det = [r.telefone, idade(r.nascimento)].filter(Boolean).join(' · ') || 'Sem telefone';
-  return `<div class="pessoa-linha"><button class="pessoa" data-id="${esc(r.id)}">
-    <span class="avatar">${avatarHtml(r)}</span>
-    <span class="info"><div class="nome">${esc(r.nome)}</div><div class="det">${esc(det)}</div></span>
+  const niver = textoAniversario(r);
+  return `<div class="pessoa-linha"><button class="pessoa ${niver ? 'niver' : ''}" data-id="${esc(r.id)}">
+    <span class="avatar">${esc(iniciais(r.nome))}${niver ? `<i class="bolinho">${ICONE_BOLO}</i>` : ''}</span>
+    <span class="info"><div class="nome">${esc(r.nome)}</div><div class="det">${esc(det)}</div>${niver ? `<div class="det-niver">${niver}</div>` : ''}</span>
     <span class="selos">${selos}</span></button>
     <button class="lixo" data-excluir="${esc(r.id)}" title="Excluir ficha" aria-label="Excluir a ficha de ${esc(r.nome)}">${ICONE_LIXO}</button></div>`;
 }
-const fotoValida = f => /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(f || '');
-const avatarHtml = r => fotoValida(r.foto) ? `<img src="${r.foto}" alt="" loading="lazy">` : esc(iniciais(r.nome));
 const ordenados = () => [...registros].sort((a, b) => semAcento(a.nome).localeCompare(semAcento(b.nome)));
 function desenharLista() {
   const termo = $('#busca-lista').value;
@@ -252,7 +248,43 @@ document.addEventListener('click', e => {
   const p = e.target.closest('.pessoa'); if (!p) return;
   abrirFicha(p.dataset.id);
 });
-function atualizarTudo() { desenharNumeros(); desenharUltimos(); desenharBuscaRapida(); desenharLista(); }
+
+/* ---------- aniversários: avisa no dia e 2 dias antes ---------- */
+const avisosFechados = new Set(); // vale até a página ser aberta de novo
+function diasParaAniversario(iso, hoje = new Date()) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+  if (!m) return null;
+  const mes = +m[2] - 1, dia = +m[3];
+  const base = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
+  const noAno = ano => {
+    const d = new Date(ano, mes, dia);
+    return d.getMonth() === mes ? d : new Date(ano, mes + 1, 0); // 29/02 vira 28/02 em ano comum
+  };
+  let prox = noAno(base.getFullYear());
+  if (prox < base) prox = noAno(base.getFullYear() + 1);
+  return Math.round((prox - base) / 864e5);
+}
+function desenharAvisos() {
+  const lista = registros.map(r => ({r, dias: diasParaAniversario(r.nascimento)}))
+    .filter(a => (a.dias === 0 || a.dias === 2) && !avisosFechados.has(a.r.id))
+    .sort((a, b) => a.dias - b.dias || semAcento(a.r.nome).localeCompare(semAcento(b.r.nome)));
+  $('#avisos').innerHTML = lista.map(({r, dias}) => {
+    const nome = `<b>${esc(r.nome)}</b>`;
+    const tel = digitos(r.telefone);
+    const msg = `Olá, ${(r.nome || '').trim().split(/\s+/)[0]}! A família CNC Church deseja a você um feliz aniversário! Que Deus abençoe muito a sua vida.`;
+    return `<div class="aviso-niver ${dias ? '' : 'hoje'}">
+      <span class="icone">${ICONE_BOLO}</span>
+      <div class="txt"><small>${dias ? 'Daqui a 2 dias' : 'Aniversário hoje'}</small>
+        <p>${dias ? `Daqui a 2 dias vai ser o aniversário de ${nome}. Se adiante, dê os parabéns!` : `Dê parabéns para ${nome} pelo seu dia de aniversário!`}</p>
+        ${tel.length >= 10 ? `<a href="https://wa.me/55${tel}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Abrir WhatsApp</a>` : ''}</div>
+      <button type="button" data-fechar-aviso="${esc(r.id)}" aria-label="Fechar aviso de ${esc(r.nome)}">&times;</button></div>`;
+  }).join('');
+}
+$('#avisos').addEventListener('click', e => {
+  const b = e.target.closest('[data-fechar-aviso]'); if (!b) return;
+  avisosFechados.add(b.dataset.fecharAviso); desenharAvisos();
+});
+function atualizarTudo() { desenharAvisos(); desenharNumeros(); desenharUltimos(); desenharBuscaRapida(); desenharLista(); }
 
 /* ---------- ficha ---------- */
 const form = $('#form-ficha');
@@ -271,8 +303,7 @@ function novaFicha() {
   $('#btn-excluir').style.display = 'none';
   $('#btn-whats').style.display = 'none';
   $('#carimbo').textContent = '';
-  form.foto.value = '';
-  mostrarFoto();
+  $('#ficha-niver').hidden = true;
   atualizarQual();
 }
 function abrirFicha(id) {
@@ -283,59 +314,17 @@ function abrirFicha(id) {
     if (el.type === 'radio') el.checked = el.value === r[el.name];
     else el.value = r[el.name] ?? '';
   }
-  mostrarFoto();
   $('#ficha-titulo').innerHTML = 'Editar<br>Cadastro';
   $('#btn-excluir').style.display = '';
+  const niver = textoAniversario(r);
+  $('#ficha-niver').hidden = !niver;
+  $('#ficha-niver').innerHTML = niver && `<i class="bolinho">${ICONE_BOLO}</i>${niver}`;
   const tel = digitos(r.telefone);
   if (tel.length >= 10) { $('#btn-whats').href = 'https://wa.me/55' + tel; $('#btn-whats').style.display = ''; }
   $('#carimbo').textContent = [r.criadoEm && 'Cadastrado em ' + dataBR(r.criadoEm), r.atualizadoEm && r.atualizadoEm !== r.criadoEm && 'atualizado em ' + dataBR(r.atualizadoEm)].filter(Boolean).join(', ');
   atualizarQual();
   irPara('ficha');
 }
-/* ---------- foto de perfil ---------- */
-if (!FOTOS) $('.foto-campo').style.display = 'none';
-const ICONE_CAMERA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
-function mostrarFoto() {
-  const f = form.foto.value;
-  $('#foto-previa').innerHTML = fotoValida(f) ? `<img src="${f}" alt="Foto de perfil">` : ICONE_CAMERA;
-  $('#btn-foto').textContent = f ? 'Trocar foto' : 'Adicionar foto';
-  $('#btn-foto-remover').style.display = f ? '' : 'none';
-}
-// Reduz a imagem para um quadrado pequeno: cabe numa célula da planilha (limite de 50 mil caracteres)
-function reduzirFoto(arquivo) {
-  return new Promise((ok, erro) => {
-    const url = URL.createObjectURL(arquivo);
-    const img = new Image();
-    img.onload = () => {
-      URL.revokeObjectURL(url);
-      const lado = Math.min(img.naturalWidth, img.naturalHeight);
-      const sx = (img.naturalWidth - lado) / 2, sy = (img.naturalHeight - lado) / 2;
-      for (const [tam, q] of [[200, .8], [160, .7], [128, .6], [96, .5]]) {
-        const c = document.createElement('canvas');
-        c.width = c.height = tam;
-        const ctx = c.getContext('2d');
-        ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, tam, tam);
-        ctx.drawImage(img, sx, sy, lado, lado, 0, 0, tam, tam);
-        const dados = c.toDataURL('image/jpeg', q);
-        if (dados.length < 40000) return ok(dados);
-      }
-      erro(new Error('imagem grande demais'));
-    };
-    img.onerror = () => { URL.revokeObjectURL(url); erro(new Error('arquivo não é uma imagem válida')); };
-    img.src = url;
-  });
-}
-$('#btn-foto').addEventListener('click', () => $('#f-foto-arquivo').click());
-$('#foto-previa').addEventListener('click', () => $('#f-foto-arquivo').click());
-$('#btn-foto-remover').addEventListener('click', () => { form.foto.value = ''; mostrarFoto(); });
-$('#f-foto-arquivo').addEventListener('change', async e => {
-  const arq = e.target.files[0]; e.target.value = '';
-  if (!arq) return;
-  if (!arq.type.startsWith('image/')) { aviso('Escolha um arquivo de imagem.', true); return; }
-  try { form.foto.value = await reduzirFoto(arq); mostrarFoto(); }
-  catch (err) { aviso('Não consegui usar essa imagem: ' + err.message, true); }
-});
-
 form.addEventListener('submit', async e => {
   e.preventDefault();
   const dados = Object.fromEntries(new FormData(form));
@@ -350,8 +339,7 @@ form.addEventListener('submit', async e => {
   carregando(btn, true);
   try {
     await salvar(reg);
-    if (reg.foto && planilhaSemFoto) aviso('Ficha salva, mas a foto não ficou guardada: falta atualizar o script da planilha.', true);
-    else aviso(dados.id ? 'Cadastro atualizado!' : 'Ficha salva! Seja bem-vindo à família CNC Church.');
+    aviso(dados.id ? 'Cadastro atualizado!' : 'Ficha salva! Seja bem-vindo à família CNC Church.');
     novaFicha(); atualizarTudo(); irPara(dados.id ? 'lista' : 'inicio');
   } catch (err) { aviso('Não foi possível salvar: ' + err.message, true); }
   finally { carregando(btn, false); }

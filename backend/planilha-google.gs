@@ -10,8 +10,7 @@ const ABA = 'Membros';
 const CAMPOS = [
   'id', 'nome', 'nascimento', 'telefone', 'estadoCivil', 'igrejaAnterior',
   'batizado', 'serviuMinisterio', 'ministerioAnterior', 'cargo', 'cargoQual',
-  'interesseServir', 'interesseQual', 'situacao', 'observacoes', 'criadoEm', 'atualizadoEm',
-  'foto'
+  'interesseServir', 'interesseQual', 'situacao', 'observacoes', 'criadoEm', 'atualizadoEm'
 ];
 
 function doPost(e) {
@@ -47,11 +46,6 @@ function aba_() {
     aba.appendRow(CAMPOS);
     aba.setFrozenRows(1);
   }
-  // Planilhas antigas: acrescenta no cabeçalho as colunas novas (ex.: foto)
-  const cab = aba.getRange(1, 1, 1, aba.getLastColumn()).getValues()[0];
-  CAMPOS.forEach((c, i) => {
-    if (cab[i] !== c) aba.getRange(1, i + 1).setValue(c);
-  });
   return aba;
 }
 
