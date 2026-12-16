@@ -258,3 +258,9 @@ main{max-width:1180px;margin:0 auto;padding:0 18px}
 .foto-acoes .rotulo{margin-top:0}
 .foto-botoes{display:flex;flex-wrap:wrap;gap:8px}
 .foto-acoes small{display:block;margin-top:8px;color:var(--suave);font-weight:600;font-size:13px}
+
+/* ---------- já logado: carregando depois de atualizar a página ---------- */
+.logado #tela-login{display:none!important}
+.carregando-app{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;gap:10px;
+  font:800 15px Montserrat,sans-serif;color:var(--marinho)}
+.carregando-app .girando{border-color:rgba(29,78,186,.25);border-top-color:var(--azul)}

@@ -3,6 +3,7 @@ const USUARIO = 'CNC';
 const SENHA = 'Jesus';
 const CHAVE_DADOS = 'cnc-membros-v1';
 const CHAVE_SESSAO = 'cnc-sessao';
+const CHAVE_VISTA = 'cnc-vista';   // tela aberta, para voltar a ela ao atualizar a página
 const NUVEM = !!ENDERECO_PLANILHA;
 
 const $ = s => document.querySelector(s);
@@ -93,29 +94,52 @@ $('#form-login').addEventListener('submit', async e => {
   $('#login-erro').textContent = '';
   if (usuario !== USUARIO || senha !== SENHA) { $('#login-erro').textContent = 'Usuário ou senha incorretos.'; return; }
   sessionStorage.setItem(CHAVE_SESSAO, JSON.stringify({usuario, senha}));
+  sessionStorage.removeItem(CHAVE_VISTA);
   await abrirApp($('#btn-entrar'));
 });
 $('#btn-sair').addEventListener('click', () => {
   sessionStorage.removeItem(CHAVE_SESSAO);
+  sessionStorage.removeItem(CHAVE_VISTA);
   location.hash = ''; location.reload();
 });
+function lerVista() { try { return JSON.parse(sessionStorage.getItem(CHAVE_VISTA)) || {}; } catch { return {}; } }
+// Ao atualizar a página já logado: não mostra o login, mostra "carregando" e volta para a tela em que estava
 async function abrirApp(btn) {
+  let espera = null;
   if (btn) carregando(btn, true);
+  else {
+    espera = document.createElement('div');
+    espera.className = 'carregando-app';
+    espera.innerHTML = '<span class="girando"></span>Carregando as fichas...';
+    document.body.appendChild(espera);
+  }
   try { await carregar(); }
   catch (err) {
     if (btn) carregando(btn, false);
+    if (espera) espera.remove();
     sessionStorage.removeItem(CHAVE_SESSAO);
+    document.documentElement.classList.remove('logado');
     $('#tela-login').style.display = ''; $('#tela-app').style.display = 'none';
     $('#login-erro').textContent = 'Não consegui abrir a planilha: ' + err.message;
     return;
   }
+  if (espera) espera.remove();
   $('#tela-login').style.display = 'none';
   $('#tela-app').style.display = 'block';
   $('#modo').className = 'modo' + (NUVEM ? ' nuvem' : '');
   $('#modo').innerHTML = NUVEM ? '<i></i>Dados guardados na planilha da igreja' : '<i></i>Dados guardados somente neste aparelho';
+  // Script da planilha antigo (sem a coluna "foto"): as fotos não ficam guardadas
+  if (NUVEM && registros.length && !('foto' in registros[0])) {
+    planilhaSemFoto = true;
+    $('#modo').className = 'modo';
+    $('#modo').innerHTML = '<i></i>A planilha ainda não guarda fotos: atualize o script da planilha (veja o README)';
+  }
   atualizarTudo();
-  irPara('inicio');
+  const v = btn ? {} : lerVista();
+  if (v.vista === 'ficha' && v.id && registros.some(r => r.id === v.id)) abrirFicha(v.id);
+  else irPara(['inicio', 'ficha', 'lista'].includes(v.vista) ? v.vista : 'inicio', false);
 }
+let planilhaSemFoto = false;
 
 /* ---------- navegação ---------- */
 function irPara(vista, rolar = true) {
@@ -124,6 +148,7 @@ function irPara(vista, rolar = true) {
   if (vista === 'ficha' && !$('#form-ficha').id.value) novaFicha();
   if (vista === 'lista') desenharLista();
   if (rolar) window.scrollTo({top: 0, behavior: 'smooth'});
+  sessionStorage.setItem(CHAVE_VISTA, JSON.stringify({vista, id: vista === 'ficha' ? $('#form-ficha').id.value : ''}));
 }
 $$('nav button').forEach(b => b.addEventListener('click', () => {
   if (b.dataset.vista === 'ficha') novaFicha();
@@ -322,7 +347,8 @@ form.addEventListener('submit', async e => {
   carregando(btn, true);
   try {
     await salvar(reg);
-    aviso(dados.id ? 'Cadastro atualizado!' : 'Ficha salva! Seja bem-vindo à família CNC Church.');
+    if (reg.foto && planilhaSemFoto) aviso('Ficha salva, mas a foto não ficou guardada: falta atualizar o script da planilha.', true);
+    else aviso(dados.id ? 'Cadastro atualizado!' : 'Ficha salva! Seja bem-vindo à família CNC Church.');
     novaFicha(); atualizarTudo(); irPara(dados.id ? 'lista' : 'inicio');
   } catch (err) { aviso('Não foi possível salvar: ' + err.message, true); }
   finally { carregando(btn, false); }

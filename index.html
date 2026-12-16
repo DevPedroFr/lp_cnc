@@ -11,6 +11,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/estilo.css">
+<script>/* já logado nesta aba: não mostra a tela de login enquanto carrega */
+try { if (sessionStorage.getItem('cnc-sessao')) document.documentElement.classList.add('logado'); } catch (e) {}</script>
 </head>
 <body>
 <div class="faixa topo"></div><div class="faixa base"></div>
