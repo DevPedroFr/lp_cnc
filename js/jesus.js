@@ -1,7 +1,7 @@
 /* ================= JESUS PASSEANDO =================
    Um pequeno Jesus atravessa a tela, para no meio, dá tchau e sai.
-   Aparece logo que a página abre e depois a cada 15 minutos,
-   quando a pessoa está na tela de início (ou no login). */
+   Só na tela de login: aparece logo que essa tela abre (link, atualizar
+   a página ou sair do app) e depois a cada 15 minutos enquanto ela estiver aberta. */
 (() => {
 const INTERVALO = 15 * 60 * 1000;   // 15 minutos
 const DURACAO = 11000;              // tempo total da passagem (ms)
@@ -72,7 +72,7 @@ css.textContent = `
   54%{transform:rotate(-125deg)}66%{transform:rotate(-155deg)}
   80%{transform:rotate(-150deg)}100%{transform:rotate(0)}}
 @media (max-width:720px){
-  .jesus{width:72px;bottom:112px}
+  .jesus{width:72px;bottom:22px}
   .j-balao{font-size:12px}
 }`;
 document.head.appendChild(css);
@@ -80,11 +80,9 @@ document.head.appendChild(css);
 let passando = false;
 let proxima = 0;
 
-function noInicio() {
+function naLogin() {
   const login = document.getElementById('tela-login');
-  if (login && login.style.display !== 'none' && getComputedStyle(login).display !== 'none') return true;
-  const inicio = document.getElementById('vista-inicio');
-  return !!(inicio && inicio.classList.contains('ativa'));
+  return !!(login && getComputedStyle(login).display !== 'none');
 }
 
 function passar() {
@@ -97,13 +95,17 @@ function passar() {
   const pausa = DURACAO * 0.40, fim = DURACAO * 0.64;
   setTimeout(() => el.classList.add('parado'), pausa);
   setTimeout(() => el.classList.remove('parado'), fim);
-  setTimeout(() => { el.remove(); passando = false; proxima = Date.now() + INTERVALO; }, DURACAO + 200);
+  setTimeout(() => { el.remove(); passando = false; }, DURACAO + 200);
+  proxima = Date.now() + INTERVALO;
 }
+function sumir() { document.querySelectorAll('.jesus').forEach(j => j.remove()); passando = false; }
 
-// Logo ao abrir (ou atualizar) a página
-setTimeout(passar, 1200);
-// Depois, a cada 15 minutos, só quando a pessoa estiver no início e com a aba aberta
+// Logo que a tela de login aparece; depois, a cada 15 minutos enquanto ela estiver aberta
+let estavaNaLogin = false;
 setInterval(() => {
-  if (proxima && Date.now() >= proxima && !document.hidden && noInicio()) passar();
-}, 5000);
+  const agora = naLogin();
+  if (!agora) { if (estavaNaLogin) sumir(); estavaNaLogin = false; return; }
+  if (!estavaNaLogin) { estavaNaLogin = true; proxima = Date.now() + 1000; }
+  if (!document.hidden && Date.now() >= proxima) passar();
+}, 500);
 })();
