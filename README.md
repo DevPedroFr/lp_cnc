@@ -12,6 +12,7 @@ Página para cadastrar e consultar os membros da CNC Church, pelo computador ou 
 - Contorno azul e bolinho em quem faz aniversário hoje, amanhã ou daqui a 2 dias (nas listas, na busca e na ficha)
 - Números da igreja na página inicial: membros, cadastrados que ainda não são membros, batizados e quem quer servir
 - Download de todas as fichas em planilha (CSV)
+- Aba **Agenda** no menu: página "Em construção" da futura agenda semestral de compromissos da CNC Church
 - Ao atualizar a página já logado, continua logado e volta para a mesma tela (ou a mesma ficha)
 - Um pequeno Jesus passa caminhando na tela de login, dá tchau e sai: quando ela abre e depois a cada 15 minutos (`js/jesus.js`)
 

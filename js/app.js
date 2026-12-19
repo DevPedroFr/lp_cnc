@@ -131,7 +131,7 @@ async function abrirApp(btn) {
   atualizarTudo();
   const v = btn ? {} : lerVista();
   if (v.vista === 'ficha' && v.id && registros.some(r => r.id === v.id)) abrirFicha(v.id);
-  else irPara(['inicio', 'ficha', 'lista'].includes(v.vista) ? v.vista : 'inicio', false);
+  else irPara(['inicio', 'ficha', 'lista', 'agenda'].includes(v.vista) ? v.vista : 'inicio', false);
 }
 
 /* ---------- navegação ---------- */

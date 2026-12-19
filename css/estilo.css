@@ -292,3 +292,15 @@ main{max-width:1180px;margin:0 auto;padding:0 18px}
 .carregando-app{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;gap:10px;
   font:800 15px Montserrat,sans-serif;color:var(--marinho)}
 .carregando-app .girando{border-color:rgba(29,78,186,.25);border-top-color:var(--azul)}
+
+/* ---------- agenda (em construção) ---------- */
+.obras{max-width:620px;margin:34px auto 0;padding:34px 30px 32px;text-align:center}
+.obras-desenho{display:block;width:100%;max-width:340px;height:auto;margin:0 auto 18px}
+.obras-gancho{transform-box:view-box;transform-origin:140px 28px;animation:balanca 3s ease-in-out infinite}
+@keyframes balanca{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.obras .titulo{font-size:clamp(38px,7vw,58px);margin:8px 0 14px}
+.obras p{color:var(--suave);font-weight:600;font-size:16px;line-height:1.55;max-width:440px;margin:0 auto 22px}
+.obras p b{color:var(--marinho)}
+@media (prefers-reduced-motion:reduce){.obras-gancho{animation:none}}
+@media (max-width:720px){.obras{margin-top:10px;padding:26px 18px 26px}}
+@media (max-width:720px){nav button{white-space:nowrap;padding:8px 7px}}
