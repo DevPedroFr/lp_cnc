@@ -108,9 +108,22 @@ try { if (sessionStorage.getItem('cnc-sessao')) document.documentElement.classLi
         <form class="cartao ficha-form" id="form-ficha" novalidate>
           <input type="hidden" name="id">
           <input type="hidden" name="criadoEm">
+          <input type="hidden" name="foto" id="f-foto">
 
           <div class="ficha-niver" id="ficha-niver" hidden></div>
           <div class="grupo">Dados pessoais</div>
+          <div class="foto-campo">
+            <button type="button" class="foto-previa" id="foto-previa" aria-label="Escolher foto de perfil"></button>
+            <div class="foto-acoes">
+              <div class="rotulo">Foto de perfil</div>
+              <div class="foto-botoes">
+                <button type="button" class="pilula claro peq" id="btn-foto">Adicionar foto</button>
+                <button type="button" class="pilula perigo peq" id="btn-foto-remover" style="display:none">Remover</button>
+              </div>
+              <small>Opcional. Tire uma foto ou escolha uma imagem do aparelho.</small>
+            </div>
+            <input type="file" id="f-foto-arquivo" accept="image/*" hidden>
+          </div>
           <div class="campo">
             <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div>
             <div class="corpo"><label class="rotulo" for="f-nome">Nome completo</label>

@@ -13,6 +13,7 @@ Página para cadastrar e consultar os membros da CNC Church, pelo computador ou 
 - Números da igreja na página inicial: membros, cadastrados que ainda não são membros, batizados e quem quer servir
 - Download de todas as fichas em planilha (CSV)
 - Aba **Agenda** no menu: página "Em construção" da futura agenda semestral de compromissos da CNC Church
+- **Foto de perfil** em cada ficha (opcional), mostrada na lista e no aviso de aniversário. No aviso, o botão **Enviar foto e mensagem** manda os dois para o WhatsApp: no celular abre o compartilhar (escolha o WhatsApp); no computador a foto é copiada e a conversa abre com a mensagem pronta, é só colar (Ctrl+V). Para a foto ficar guardada, a planilha precisa estar com o script atual de `backend/planilha-google.gs` (Implantar > Gerenciar implantações > Editar > Nova versão)
 - Ao atualizar a página já logado, continua logado e volta para a mesma tela (ou a mesma ficha)
 - Um pequeno Jesus passa caminhando na tela de login, dá tchau e sai: quando ela abre e depois a cada 15 minutos (`js/jesus.js`)
 
